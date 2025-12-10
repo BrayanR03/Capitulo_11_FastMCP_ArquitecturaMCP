@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  server_mcp_fastmcp:
+    build: .
+    ports:
+      - "${API_PORT}:8000"
+    networks:
+      - fastmcp_network
+    environment:
+      - APP_NAME=${APP_NAME}
+      - APP_ENV=${APP_ENV}
+      - API_CLIENTES_URL=${API_CLIENTES_URL}
+      - API_CLIENTES_URL_SPECIFICATION=${API_CLIENTES_URL_SPECIFICATION}
+      - API_POKEMON_URL=${API_POKEMON_URL}
+
+networks:
+  fastmcp_network:
